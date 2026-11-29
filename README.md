@@ -69,7 +69,7 @@ A arquitetura está organizada em componentes com responsabilidades específicas
 - **BaseTest:** estrutura compartilhada para configuração e encerramento do WebDriver.
 - **TestNG XML:** configurações de execução por navegador e execução paralela.
 
-## 8. Estrutura do projeto
+### Estrutura do projeto
 
 ```text
 selenium-web-test/
