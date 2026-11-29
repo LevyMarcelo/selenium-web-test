@@ -104,7 +104,7 @@ selenium-web-test/
 └── README.md
 ```
 
-## 9. Pré-requisitos
+## 8. Pré-requisitos
 
 A execução dos testes requer a configuração do ambiente e a disponibilidade dos navegadores utilizados.
 
@@ -121,7 +121,7 @@ Para executar os testes localmente, são necessários:
 
 O gerenciamento dos drivers dos navegadores é realizado pelo Selenium Manager, integrado ao Selenium, não sendo necessária a instalação manual de ferramentas adicionais para essa finalidade.
 
-## 10. Instalação e configuração
+## 9. Instalação e configuração
 
 **Clonar o repositório:**
 
@@ -139,7 +139,7 @@ cd selenium-web-test
 
 Importar o projeto na IDE e aguardar a resolução das dependências do Gradle.
 
-## 11. Execução dos testes
+## 10. Execução dos testes
 
 O projeto utiliza arquivos XML do TestNG para configurar a execução dos testes por navegador.
 
@@ -183,7 +183,7 @@ Também é possível executar as suítes diretamente pela IDE:
 3. Selecionar o arquivo XML desejado.
 4. Executar a suíte utilizando o TestNG.
 
-## 12. Integração contínua (CI/CD)
+## 11. Integração contínua (CI/CD)
 
 O projeto utiliza GitHub Actions para automatizar a execução dos testes em um ambiente de integração contínua.
 
@@ -191,7 +191,7 @@ A execução na pipeline utiliza o Chrome em modo Headless, permitindo a valida�
 
 Os relatórios de execução são disponibilizados como artefatos da pipeline, permitindo consultar os resultados após cada execução.
 
-## 13. Resultados e relatórios
+## 12. Resultados e relatórios
 
 Os resultados dos testes são disponibilizados nos relatórios gerados durante a execução pelo Gradle:
 
