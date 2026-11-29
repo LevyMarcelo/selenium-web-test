@@ -8,50 +8,54 @@ Projeto de automação de testes Web com Selenium e Java, aplicando práticas de
 
 Desenvolver uma solução de automação de testes Web, priorizando:
 
-- Automação de fluxos funcionais.
-- Validação dos comportamentos da aplicação.
+- Automação de fluxos funcionais de autenticação.
+- Validação de comportamentos positivos e negativos.
 - Reutilização e manutenibilidade dos componentes.
-- Execução dos testes em diferentes navegadores.
+- Organização dos cenários e rastreabilidade por identificadores.
+- Execução em diferentes navegadores.
+- Integração com pipeline de CI/CD.
 
 ## 3. Aplicação sob teste
 
-**Google Brasil**
-
-Aplicação utilizada para validar o fluxo de pesquisa e a apresentação dos resultados.
+[SauceDemo](https://www.saucedemo.com/), aplicação de demonstração de comércio eletrônico.
 
 ## 4. Tecnologias utilizadas
 
-- **Selenium 4.5.0:** framework de automação de testes Web.
-- **Java 11:** linguagem utilizada no desenvolvimento dos testes.
-- **TestNG 7.6.1:** framework para organização e execução dos testes.
-- **Hamcrest 1.3:** biblioteca utilizada nas verificações e assertions.
-- **Gradle:** ferramenta de gerenciamento de dependências e build.
-- **WebDriverManager 5.3.0:** gerenciamento dos drivers dos navegadores.
+- **Selenium 4.54.0:** framework de automação de testes Web.
+- **Java 25:** linguagem utilizada no desenvolvimento dos testes.
+- **TestNG 7.12.0:** framework para organização e execução dos testes.
+- **Hamcrest 3.0:** biblioteca utilizada nas verificações e assertions.
+- **Gradle 8.3:** ferramenta de gerenciamento de dependências e build.
+- **Git:** controle de versão.
+- **GitHub Actions:** ferramenta de CI/CD.
 
 ## 5. Estratégia de testes
 
-A estratégia contempla a automação de um fluxo de pesquisa no Google Brasil, com foco na interação com os elementos da interface e na validação do resultado apresentado.
+A estratégia contempla a automação dos fluxos de autenticação da aplicação SauceDemo, considerando cenários positivos e negativos.
 
 Na implementação, são adotadas práticas que favorecem a organização e a manutenibilidade:
 
-- Utilização de Page Object Model.
-- Separação entre configuração do ambiente e implementação dos testes.
+- Utilização do padrão Page Object Model.
+- Separação entre configuração do ambiente, páginas e implementação dos testes.
 - Utilização de esperas explícitas para sincronização com a interface.
+- Preferência por seletores baseados em atributos `data-test`.
 - Validação dos resultados utilizando Hamcrest.
+- Identificação dos cenários por meio de IDs, como CT-001 e CT-002.
+- Execução independente dos testes, com inicialização e encerramento do WebDriver por método de teste.
 
 ## 6. Escopo de testes
 
-O escopo automatizado contempla o fluxo de pesquisa no Google Brasil.
+O escopo atualmente implementado contempla os seguintes cenários de autenticação:
 
-| Etapa | Validação |
-|---|---|
-| Acesso à aplicação | Abertura do Google Brasil |
-| Pesquisa | Preenchimento do campo de busca com o termo `Selenium` |
-| Acionamento da pesquisa | Execução da pesquisa |
-| Resultado | Recuperação do texto do primeiro resultado |
-| Assertion | Verificação do resultado esperado: `Downloads - Selenium.dev` |
-
-A validação compara o texto apresentado no primeiro resultado com o conteúdo esperado.
+| ID | Cenário | Tipo |
+|---|---|---|
+| CT-001 | Realizar login com sucesso | Positivo |
+| CT-002 | Realizar login com senha incorreta | Negativo |
+| CT-003 | Realizar login com usuário inexistente | Negativo |
+| CT-004 | Realizar login com usuário e senha vazios | Negativo |
+| CT-005 | Realizar login com usuário vazio | Negativo |
+| CT-006 | Realizar login com senha vazia | Negativo |
+| CT-007 | Realizar login com usuário bloqueado | Negativo |
 
 ## 7. Arquitetura do projeto
 
@@ -60,9 +64,9 @@ A automação utiliza o padrão **Page Object Model (POM)** para separar os elem
 A arquitetura está organizada em componentes com responsabilidades específicas:
 
 - **Tests:** implementação dos cenários automatizados e respectivas validações.
-- **Pages:** encapsulamento dos elementos e das interações com a página de pesquisa.
-- **BaseTest:** estrutura compartilhada para inicialização e encerramento do WebDriver.
-- **Utils:** métodos auxiliares para interação com elementos e sincronização.
+- **Pages:** encapsulamento dos elementos e das interações com as páginas da aplicação.
+- **BasePage:** disponibilização de métodos compartilhados para interação com elementos e sincronização.
+- **BaseTest:** estrutura compartilhada para configuração e encerramento do WebDriver.
 - **TestNG XML:** configurações de execução por navegador e execução paralela.
 
 ## 8. Estrutura do projeto
@@ -75,21 +79,24 @@ selenium-web-test/
 │       ├── java/
 │       │   └── br/com/selenium/
 │       │       ├── pages/
-│       │       │   └── SearchGooglePage.java
+│       │       │   ├── BasePage.java
+│       │       │   ├── LoginPage.java
+│       │       │   └── InventoryPage.java
 │       │       │
-│       │       ├── tests/
-│       │       │   ├── BaseTest.java
-│       │       │   └── SearchGoogleTest.java
-│       │       │
-│       │       └── utils/
-│       │           └── Utils.java
+│       │       └── tests/
+│       │           ├── BaseTest.java
+│       │           └── LoginTest.java
 │       │
 │       └── resources/
 │           ├── chrome_test.xml
 │           ├── firefox_test.xml
-│           ├── safari_test.xml
+│           ├── edge_test.xml
 │           ├── headless_test.xml
 │           └── multi_browser_test.xml
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── .gitignore
 ├── build.gradle
@@ -99,25 +106,27 @@ selenium-web-test/
 
 ## 9. Pré-requisitos
 
-A execução dos testes requer a configuração do ambiente de desenvolvimento e a disponibilidade dos navegadores utilizados.
+A execução dos testes requer a configuração do ambiente e a disponibilidade dos navegadores utilizados.
 
 **Ferramentas e dependências:**
 
-- Java Development Kit (JDK) 11.
-- Gradle.
+Para executar os testes localmente, são necessários:
+
+- Java Development Kit (JDK) 25.
+- Gradle 8.3 ou superior.
 - Git.
 - Google Chrome para execução no Chrome.
 - Mozilla Firefox para execução no Firefox.
-- macOS e Safari habilitado para execução no Safari.
+- Microsoft Edge para execução no Edge.
 
-O WebDriverManager é utilizado para auxiliar no gerenciamento dos drivers dos navegadores.
+O gerenciamento dos drivers dos navegadores é realizado pelo Selenium Manager, integrado ao Selenium, não sendo necessária a instalação manual de ferramentas adicionais para essa finalidade.
 
 ## 10. Instalação e configuração
 
 **Clonar o repositório:**
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/LevyMarcelo/selenium-web-test
 ```
 
 **Acessar o diretório:**
@@ -140,7 +149,7 @@ As configurações estão disponíveis em `src/test/resources/`:
 |---|---|
 | `chrome_test.xml` | Execução no Google Chrome |
 | `firefox_test.xml` | Execução no Mozilla Firefox |
-| `safari_test.xml` | Execução no Safari |
+| `edge_test.xml` | Execução no Edge |
 | `headless_test.xml` | Execução do Chrome em modo headless |
 | `multi_browser_test.xml` | Execução paralela em diferentes navegadores |
 
@@ -153,17 +162,17 @@ gradle test -Psuite=chrome_test
 # Mozilla Firefox
 gradle test -Psuite=firefox_test
 
-# Safari
-gradle test -Psuite=safari_test
+# Edge
+gradle test -Psuite=edge_test
 
 # Chrome Headless
-gradle test -Psuite=headless_test
+gradle test -Psuite=headless_test -Dheadless=true
 
 # Execução paralela em múltiplos navegadores
 gradle test -Psuite=multi_browser_test
 ```
 
-A suíte `multi_browser_test.xml` configura a execução paralela em quatro threads, contemplando Chrome, Safari, Firefox e Chrome Headless.
+A suíte `multi_browser_test.xml` configura a execução paralela em três threads, contemplando os navegadores Chrome, Firefox e Microsoft Edge.
 
 **Execução pela IDE IntelliJ IDEA:**
 
@@ -174,6 +183,17 @@ Também é possível executar as suítes diretamente pela IDE:
 3. Selecionar o arquivo XML desejado.
 4. Executar a suíte utilizando o TestNG.
 
-## 12. Resultados
+## 12. Integração contínua (CI/CD)
 
-O cenário automatizado realiza a pesquisa no Google Brasil e verifica o resultado apresentado por meio de uma assertion com Hamcrest.
+O projeto utiliza GitHub Actions para automatizar a execução dos testes em um ambiente de integração contínua.
+
+A execução na pipeline utiliza o Chrome em modo Headless, permitindo a validação automatizada dos cenários sem necessidade de interface gráfica.
+
+Os relatórios de execução são disponibilizados como artefatos da pipeline, permitindo consultar os resultados após cada execução.
+
+## 13. Resultados e relatórios
+
+Os resultados dos testes são disponibilizados nos relatórios gerados durante a execução pelo Gradle:
+
+- **Relatório HTML:** `build/reports/tests/test/`
+- **Resultados XML:** `build/test-results/test/`

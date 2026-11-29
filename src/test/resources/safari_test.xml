@@ -1,9 +1,0 @@
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
-<suite name="Suite Test Safari">
-    <test name="Test Execution Safari">
-        <parameter name="browser" value="safari"/>
-        <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
-        </classes>
-    </test>
-</suite>

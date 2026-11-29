@@ -17,21 +17,23 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.3'
+          gradle-version: '9.8'
 
       - name: Run Selenium tests
-        run: gradle test -Psuite=headless_test --stacktrace --info
+        run: gradle clean test -Psuite=headless_test -Dheadless=true --stacktrace
 
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: selenium-test-reports
-          path: build/reports/tests/test/
-          if-no-files-found: ignore
+          path: |
+            build/reports/tests/test/
+            build/test-results/test/
+          if-no-files-found: warn
           retention-days: 7

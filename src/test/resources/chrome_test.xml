@@ -3,7 +3,7 @@
     <test name="Test Execution Chrome">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
+            <class name="br.com.selenium.tests.LoginTest"/>
         </classes>
     </test>
 </suite>

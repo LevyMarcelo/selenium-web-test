@@ -3,28 +3,21 @@
     <test name="Test Execution Chrome">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
-        </classes>
-    </test>
-
-    <test name="Test Execution Safari">
-        <parameter name="browser" value="safari"/>
-        <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
+            <class name="br.com.selenium.tests.LoginTest"/>
         </classes>
     </test>
 
     <test name="Test Execution Firefox">
         <parameter name="browser" value="firefox"/>
         <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
+            <class name="br.com.selenium.tests.LoginTest"/>
         </classes>
     </test>
 
-    <test name="Test Execution Headless">
-        <parameter name="browser" value="Headless"/>
+    <test name="Test Execution Edge">
+        <parameter name="browser" value="edge"/>
         <classes>
-            <class name="br.com.selenium.tests.SearchGoogleTest"/>
+            <class name="br.com.selenium.tests.LoginTest"/>
         </classes>
     </test>
 </suite>
